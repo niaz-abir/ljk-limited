@@ -3,6 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import {
   FaTooth,
   FaMagic,
@@ -82,12 +83,54 @@ export const dentalServices = [
   },
 ];
 
+const headerVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const gridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function Services() {
   return (
-    <section id="services" className="bg-[#FAFDFC] py-20 lg:py-14">
+    <section id="services" className="bg-[#FAFDFC] py-20 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
+        <motion.div
+          variants={headerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="max-w-2xl"
+        >
           <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#0D8A6A]">
             OUR TREATMENTS
           </span>
@@ -98,26 +141,45 @@ export default function Services() {
             From routine checkups to precision implants and smile aesthetics,
             every procedure is planned carefully around your comfort.
           </p>
-        </div>
+        </motion.div>
 
         {/* 3-Column Services Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+          className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
+        >
           {dentalServices.map((service) => {
             const IconComponent = service.icon;
 
             return (
-              <div
+              <motion.div
                 key={service.id}
-                className="group  bg-[#e6f5f1] relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100/90  p-7 shadow-[0_2px_12px_rgba(13,138,106,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0D8A6A]/40 hover:shadow-[0_14px_30px_rgba(13,138,106,0.09)]"
+                variants={cardVariants}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100/90 bg-[#e6f5f1] p-7 shadow-[0_2px_12px_rgba(13,138,106,0.04)] transition-colors duration-300 hover:border-[#0D8A6A]/45 hover:shadow-[0_16px_34px_rgba(13,138,106,0.11)]"
               >
-                {/* Subtle Top Accent Bar on Hover */}
-                <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#0D8A6A] transition-transform duration-300 group-hover:scale-x-100" />
+                {/* Animated Top Accent Bar on Hover */}
+                <motion.div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 origin-left bg-[#0D8A6A]"
+                  initial={{ scaleX: 0 }}
+                  whileHover={{ scaleX: 1 }}
+                  transition={{ duration: 0.28, ease: "easeOut" }}
+                />
 
                 <div>
-                  {/* Icon Badge (Replaces 01, 02, 03) */}
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-[#0D8A6A] ring-1 ring-emerald-100 transition-colors duration-300 group-hover:bg-[#0D8A6A] group-hover:text-white group-hover:ring-[#0D8A6A]">
+                  {/* Icon Badge with Subtle Spring Pop */}
+                  <motion.div
+                    whileHover={{ scale: 1.08, rotate: -3 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                    className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-[#0D8A6A] ring-1 ring-emerald-100 transition-colors duration-300 group-hover:bg-[#0D8A6A] group-hover:text-white group-hover:ring-[#0D8A6A]"
+                  >
                     <IconComponent className="h-5 w-5" />
-                  </div>
+                  </motion.div>
 
                   {/* Service Title */}
                   <h3 className="mt-6 text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#0B4A38]">
@@ -130,20 +192,27 @@ export default function Services() {
                   </p>
                 </div>
 
-                {/* Bordered Action Button */}
+                {/* Action Button */}
                 <div className="mt-7 pt-2">
-                  <Link
-                    href="#book-visit"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#0D8A6A]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#0D8A6A] transition-all duration-200 hover:border-[#0D8A6A] hover:bg-[#0D8A6A] hover:text-white"
+                  <motion.div
+                    whileHover={{ x: 2 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="inline-block"
                   >
-                    <span>Book Appointment</span>
-                    <HiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
+                    <Link
+                      href="/book-appointment"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#0D8A6A]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#0D8A6A] transition-all duration-200 hover:border-[#0D8A6A] hover:bg-[#0D8A6A] hover:text-white"
+                    >
+                      <span>Book Appointment</span>
+                      <HiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </motion.div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -36,7 +36,7 @@ const heroTrustMetrics = [
 
 export default function HeroBanner() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#F4FBF8] via-[#FAFDFC] to-white pb-20 pt-12 lg:pb-10 lg:pt-16">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#F4FBF8] via-[#FAFDFC] to-white pb-20 pt-16 lg:pb-10 lg:pt-20">
       {/* Subtle Ambient Background Decor */}
       <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#0D8A6A]/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl" />
@@ -77,7 +77,7 @@ export default function HeroBanner() {
             {/* Primary & Secondary CTA Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                href="#book-visit"
+                href="/book-appointment"
                 className="group inline-flex items-center gap-2.5 rounded-xl bg-[#0D8A6A] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(13,138,106,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0B755A]"
               >
                 <HiCalendar className="h-5 w-5" />
@@ -88,7 +88,7 @@ export default function HeroBanner() {
                 href="#services"
                 className="group inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0D8A6A] shadow-xs transition-all duration-200 hover:border-[#0D8A6A] hover:bg-emerald-50/50"
               >
-                <span>Explore 9 Treatments</span>
+                <span>Explore Services</span>
                 <HiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>

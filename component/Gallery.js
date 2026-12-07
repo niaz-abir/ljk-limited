@@ -80,7 +80,7 @@ export default function GallerySection() {
           Inside Japan Dental Care
         </h2>
         <p className="mt-3 max-w-2xl text-base text-emerald-100/85">
-          A glimpse into our sterile treatment suites, modern dental technology,
+          A glimpse into our sterile treatment suites, modern dental technology
           and calm patient-first environment.
         </p>
       </div>

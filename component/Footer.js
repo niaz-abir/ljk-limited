@@ -153,7 +153,10 @@ export default function FooterSection() {
             <ul className="mt-5 space-y-3.5 text-sm text-emerald-100/85">
               <li className="flex items-start gap-3">
                 <HiLocationMarker className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                <span>House 24, Road 11, Banani, Dhaka 1213</span>
+                <span>
+                  House # 37(Ground floor), Road # 7, Sector # 3, Uttara,
+                  Dhaka-1230
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <HiPhone className="h-4 w-4 shrink-0 text-[#10B981]" />
@@ -161,21 +164,21 @@ export default function FooterSection() {
                   href="tel:+8801700000000"
                   className="transition-colors hover:text-white"
                 >
-                  +880 1700-000000
+                  01753057342
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <HiMail className="h-4 w-4 shrink-0 text-[#10B981]" />
                 <a
-                  href="mailto:care@japandentalcare.com"
+                  href="sbanik34@gmail.com"
                   className="transition-colors hover:text-white"
                 >
-                  care@japandentalcare.com
+                  sbanik34@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <HiClock className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                <span>Sat – Thu: 10:00 AM – 9:00 PM</span>
+                <span>Sat – Thu: 5:00 PM – 9:00 PM</span>
               </li>
             </ul>
           </div>

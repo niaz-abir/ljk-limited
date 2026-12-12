@@ -120,7 +120,7 @@ export default function DoctorsSection() {
 
         {/* Doctors Grid */}
         {!loading && !error && doctors.length > 0 && (
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
             {doctors.map((doctor, index) => (
               <motion.div
                 key={doctor._id || doctor.id || index}
@@ -134,7 +134,7 @@ export default function DoctorsSection() {
               >
                 <div>
                   {/* Image Wrapper with Framer Motion Zoom on Card Hover */}
-                  <div className="relative h-72 w-full overflow-hidden bg-slate-100">
+                  <div className="relative h-96 w-full overflow-hidden bg-slate-100">
                     <motion.img
                       src={doctor.imageUrl || doctor.image}
                       alt={doctor.name}

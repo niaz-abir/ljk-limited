@@ -218,7 +218,7 @@ export default function Navbar() {
 
       {/* Floating WhatsApp Button */}
       <motion.a
-        href={`https://wa.me/${WHATSAPP_NUMBER}`}
+        href="https://wa.me/8801753057342"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

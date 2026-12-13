@@ -13,6 +13,8 @@ import {
   HiCheckCircle,
 } from "react-icons/hi";
 
+import banner1 from "../public/banner.jpeg";
+
 const heroTrustMetrics = [
   {
     id: 1,
@@ -43,12 +45,12 @@ export default function HeroBanner() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Headline, Description, CTAs, Trust Metrics */}
+          {/* Left Column: Headline, Description, CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
             {/* Top Pill Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#0D8A6A]/20 bg-[#E6F5F0] px-4 py-1.5 text-xs font-semibold text-[#0B4A38] shadow-xs">
@@ -93,7 +95,7 @@ export default function HeroBanner() {
               </Link>
             </div>
 
-            {/* Bottom Trust Metrics Row */}
+            {/* Bottom Trust Metrics Row (disabled) */}
             {/* <div className="mt-11 grid grid-cols-3 gap-4 border-t border-emerald-900/10 pt-7 sm:gap-6">
               {heroTrustMetrics.map((item) => {
                 const IconComponent = item.icon;
@@ -123,7 +125,7 @@ export default function HeroBanner() {
               delay: 0.12,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative -mt-1 lg:-mt-20 lg:col-span-6"
+            className="relative -mt-1 lg:-mt-20 lg:col-span-7"
           >
             {/* Decorative Offset Frame Behind Main Card */}
             <div className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full rounded-[28px] border-2 border-[#0D8A6A]/15 bg-[#E8F6F1]/50 sm:block" />
@@ -148,35 +150,16 @@ export default function HeroBanner() {
             </motion.div>
 
             {/* Main Clinic Showcase Card */}
-            <div className="relative z-10 overflow-hidden rounded-[26px] border border-emerald-100/90 bg-white p-3.5 shadow-[0_20px_50px_rgba(11,74,56,0.12)] sm:p-4">
-              <div className="relative h-[320px] w-full overflow-hidden rounded-2xl bg-slate-100 sm:h-[390px]">
+            <div className="relative z-10 overflow-hidden rounded-[26px] border border-emerald-100/90 p-3.5 shadow-[0_20px_50px_rgba(11,74,56,0.12)] sm:p-4">
+              {/* Image height: 340px mobile, 430px tablet, 470px desktop */}
+              <div className="relative h-[340px] w-full overflow-hidden rounded-2xl sm:h-[430px] lg:h-[470px]">
                 <img
-                  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85"
+                  src={banner1.src}
                   alt="Modern Japan Dental Care treatment room"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
                 {/* Subtle Bottom Vignette */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" />
-              </div>
-
-              {/* Card Bottom Bar */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-2 py-1.5">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0D8A6A]">
-                    PAINLESS COMFORT PROTOCOL
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-slate-900 sm:text-[15px]">
-                    Topical numbing & gentle micro-instruments
-                  </p>
-                </div>
-
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#E6F5F0] px-3.5 py-1.5 text-xs font-bold text-[#0D8A6A]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0D8A6A] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0D8A6A]" />
-                  </span>
-                  Open Today
-                </span>
               </div>
             </div>
           </motion.div>

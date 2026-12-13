@@ -13,6 +13,8 @@ import {
   HiArrowRight,
 } from "react-icons/hi";
 
+import image from "../public/last.jpeg"
+
 const clinicContactDetails = [
   {
     id: 1,
@@ -166,7 +168,7 @@ export default function ContactBookingSection() {
             <div className="relative h-full min-h-[430px] w-full overflow-hidden rounded-3xl border border-emerald-100 bg-[#0B4A38] shadow-[0_20px_45px_rgba(11,74,56,0.14)] sm:min-h-[500px]">
               {/* Background Clinic Image with Spring Hover Zoom */}
               <motion.img
-                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=85"
+                src={image.src}
                 alt="Patient smiling at Japan Dental Care"
                 variants={{
                   hovered: { scale: 1.06 },
